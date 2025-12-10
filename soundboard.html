@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🎄 Grinch Soundboard 🎄</title>
+<style>
+  body {
+    margin: 0;
+    padding: 30px;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.5s, color 0.5s;
+    background: radial-gradient(circle at top, #103040, #081018);
+    color: #fff;
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 25px;
+    text-shadow: 0 0 20px #0f9;
+    animation: pulse 3s infinite alternate;
+  }
+
+  @keyframes pulse {
+    0% { text-shadow: 0 0 10px #0f9; }
+    100% { text-shadow: 0 0 30px #0f9, 0 0 10px #fff; }
+  }
+
+  .soundboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    width: 100%;
+    max-width: 850px;
+    margin-bottom: 20px;
+  }
+
+  button {
+    background: linear-gradient(145deg, #2a7, #195);
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(145deg, #3b9, #28a);
+  }
+
+  button.playing {
+    background: #0f9;
+    color: #000;
+    box-shadow: 0 0 20px #0f9, 0 0 10px #fff;
+    transform: scale(1.1);
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  input[type="range"] {
+    width: 200px;
+    accent-color: #0f9;
+  }
+
+  footer {
+    font-size: 0.9em;
+    color: #bbb;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .snow {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+  }
+
+  .flake {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0.3; }
+  }
+
+  .equalizer {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    height: 60px;
+    margin-top: 15px;
+  }
+
+  .equalizer div {
+    width: 5px;
+    background: #0f9;
+    height: 20px;
+    animation: bounce 0.3s infinite alternate;
+  }
+
+  @keyframes bounce {
+    0% { transform: scaleY(0.3); }
+    100% { transform: scaleY(1.5); }
+  }
+
+  body.light { background: radial-gradient(circle at top, #eee, #ccc); color: #000; }
+  body.grinch { background: radial-gradient(circle at top, #355e00, #1c2d00); color: #d4ff00; }
+  body.whoville { background: radial-gradient(circle at top, #ff3b3b, #800000); color: #fff0f0; }
+  body.snowy { background: radial-gradient(circle at top, #aaddff, #6699cc); color: #000; }
+</style>
+</head>
+<body>
+
+<h1>🎄 The Grinch Soundboard 🎄</h1>
+
+<div class="soundboard">
+  <button onclick="playSound('1-ChristmasJazz.mp3', this)">1 - Christmas Jazz</button>
+  <button onclick="playSound('2-PowerOutage.mp3', this)">2 - Power Outage</button>
+  <button onclick="playSound('3-MusicBetweenScenes.mp3', this)">3 - Music Between Scenes</button>
+  <button onclick="playSound('4-DuDuDunnnn.mp3', this)">4 - DuDuDunnnn</button>
+  <button onclick="playSound('5-SneakyTuba.mp3', this)">5 - Sneaky Tuba</button>
+  <button onclick="playSound('6-TipToe.mp3', this)">6 - TipToe</button>
+  <button onclick="playSound('7-ModemSound.mp3', this)">7 - Modem Sound</button>
+  <button onclick="playSound('8-RecordStoppingSound.mp3', this)">8 - Record Stop</button>
+  <button onclick="playSound('9-Suspensful.mp3', this)">9 - Suspenseful</button>
+  <button onclick="playSound('10-ComicRimshot.mp3', this)">10 - Comic Rimshot</button>
+  <button onclick="playSound('11-MagicSound.mp3', this)">11 - Magic Sound</button>
+  <button onclick="playSound('12-FahWhoForays-WelcomeChristmas.mp3', this)">12 - Welcome Christmas</button>
+  <button onclick="playSound('13-CrowdGasp.mp3', this)">13 - Crowd Gasp</button>
+  <button onclick="playSound('14-SadTrombone.mp3', this)">14 - Sad Trombone</button>
+  <button onclick="playSound('15-Applause.mp3', this)">15 - Applause</button>
+</div>
+
+<div class="controls">
+  <label>🔊 Volume:
+    <input type="range" id="volume" min="0" max="1" step="0.05" value="1">
+  </label>
+  <button onclick="stopAll()">⏹ Stop All Sounds</button>
+  <label>Theme:
+    <select onchange="setTheme(this.value)">
+      <option value="">Dark</option>
+      <option value="light">Light</option>
+      <option value="grinch">Grinch Green</option>
+      <option value="whoville">Whoville Red</option>
+      <option value="snowy">Snowy Blue</option>
+    </select>
+  </label>
+</div>
+
+<div class="equalizer" id="equalizer"></div>
+
+<footer>Keyboard Shortcuts: 1–9, 0 = 10, Q–T = 11–15. Spacebar stops all sounds.</footer>
+
+<div class="snow" id="snow"></div>
+
+<script>
+  let sounds = {};
+  let volume = 1;
+
+  const files = [
+    '1-ChristmasJazz.mp3','2-PowerOutage.mp3','3-MusicBetweenScenes.mp3',
+    '4-DuDuDunnnn.mp3','5-SneakyTuba.mp3','6-TipToe.mp3',
+    '7-ModemSound.mp3','8-RecordStoppingSound.mp3','9-Suspensful.mp3',
+    '10-ComicRimshot.mp3','11-MagicSound.mp3','12-FahWhoForays-WelcomeChristmas.mp3',
+    '13-CrowdGasp.mp3','14-SadTrombone.mp3','15-Applause.mp3'
+  ];
+
+  function playSound(file, btn) {
+    let audio = sounds[file];
+    if (!audio) {
+      audio = new Audio(file);
+      sounds[file] = audio;
+    }
+    audio.currentTime = 0;
+    audio.volume = volume;
+    audio.play();
+
+    if (btn) btn.classList.add('playing');
+    audio.onended = () => { if (btn) btn.classList.remove('playing'); };
+
+    showEqualizer();
+  }
+
+  function stopAll() {
+    Object.values(sounds).forEach(a => { a.pause(); a.currentTime = 0; });
+    document.querySelectorAll('button.playing').forEach(b => b.classList.remove('playing'));
+    clearEqualizer();
+  }
+
+  document.getElementById('volume').addEventListener('input', e => {
+    volume = e.target.value;
+    Object.values(sounds).forEach(a => a.volume = volume);
+  });
+
+  // Keyboard shortcuts: 1–9, 0 = 10, q w e r t = 11–15
+  const keyMap = {
+    '1':'1-ChristmasJazz.mp3','2':'2-PowerOutage.mp3','3':'3-MusicBetweenScenes.mp3',
+    '4':'4-DuDuDunnnn.mp3','5':'5-SneakyTuba.mp3','6':'6-TipToe.mp3',
+    '7':'7-ModemSound.mp3','8':'8-RecordStoppingSound.mp3','9':'9-Suspensful.mp3',
+    '0':'10-ComicRimshot.mp3','q':'11-MagicSound.mp3','w':'12-FahWhoForays-WelcomeChristmas.mp3',
+    'e':'13-CrowdGasp.mp3','r':'14-SadTrombone.mp3','t':'15-Applause.mp3'
+  };
+
+  document.addEventListener('keydown', e => {
+    if (e.code === 'Space') {
+      e.preventDefault();
+      stopAll();
+      return;
+    }
+
+    const file = keyMap[e.key.toLowerCase()];
+    if (file) {
+      const btn = Array.from(document.querySelectorAll('button'))
+        .find(b => b.textContent.includes(file.split('-')[0]));
+      playSound(file, btn);
+    }
+  });
+
+  function showEqualizer() {
+    const eq = document.getElementById('equalizer');
+    eq.innerHTML = '';
+    for (let i = 0; i < 15; i++) { 
+      const bar = document.createElement('div');
+      bar.style.animationDuration = (Math.random() * 0.3 + 0.2) + 's';
+      eq.appendChild(bar);
+    }
+  }
+
+  function clearEqualizer() {
+    document.getElementById('equalizer').innerHTML = '';
+  }
+
+  function setTheme(theme) {
+    document.body.className = theme;
+  }
+
+  const snowContainer = document.getElementById('snow');
+  for (let i = 0; i < 40; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'flake';
+    flake.style.width = flake.style.height = Math.random() * 6 + 2 + 'px';
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.animationDuration = Math.random() * 5 + 5 + 's';
+    flake.style.animationDelay = Math.random() * 5 + 's';
+    snowContainer.appendChild(flake);
+  }
+</script>
+
+</body>
+</html>
